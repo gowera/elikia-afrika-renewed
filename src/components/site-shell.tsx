@@ -65,7 +65,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </div>
             </address>
           </div>
-          <div className="mt-12 flex flex-col justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/40 sm:flex-row"><span>© 2026 Elikia Afrika. All rights reserved.</span><span>Peace · Protection · Dignity</span></div>
+          <div className="mt-12 flex flex-col justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/40 sm:flex-row"><span>© 2026 Elikia Afrika. All rights reserved.</span><a href="https://oredytech.com" target="_blank" rel="noreferrer" className="hover:text-cream">Fièrement conçu par Oredy TECHNOLOGIES</a></div>
         </div>
       </footer>
     </div>
