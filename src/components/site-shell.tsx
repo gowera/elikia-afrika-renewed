@@ -7,6 +7,8 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "Who we are", to: "/who-we-are" },
   { label: "What we do", to: "/what-we-do" },
+  { label: "Blog", to: "/blog" },
+  { label: "Get involved", to: "/get-involved" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -30,7 +32,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <Link to="/contact" className="hidden rounded-full bg-cyan px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-cream sm:inline-flex">Get involved</Link>
+            <Link to="/get-involved" className="hidden rounded-full bg-cyan px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-cream sm:inline-flex">Get involved</Link>
             <details className="relative lg:hidden">
               <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-cream/20 text-cream" aria-label="Open navigation"><Menu size={19} /></summary>
               <nav className="absolute right-0 top-12 w-56 rounded-lg border border-cream/15 bg-night p-3 text-sm text-cream shadow-2xl">
