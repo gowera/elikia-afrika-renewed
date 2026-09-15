@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ActionButton } from "../components/action-button";
 import { SiteShell } from "../components/site-shell";
+import { sendContactMessage } from "../lib/contact.functions";
 import heroAsset from "../assets/health-centre.asset.json";
 
 export const Route = createFileRoute("/contact")({
@@ -17,15 +19,25 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
-const contactSchema = z.object({ first: z.string().trim().min(1).max(80), last: z.string().trim().min(1).max(80), email: z.string().trim().email().max(255), message: z.string().trim().min(1).max(1500) });
+const contactSchema = z.object({ first: z.string().trim().min(1).max(80), last: z.string().trim().min(1).max(80), email: z.string().trim().email().max(255), message: z.string().trim().min(1).max(2000) });
 
 function ContactPage() {
-  const [status, setStatus] = useState<"idle" | "invalid" | "ready">("idle");
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const send = useServerFn(sendContactMessage);
+  const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "sent" | "error">("idle");
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
     const result = contactSchema.safeParse({ first: form.get("first"), last: form.get("last"), email: form.get("email"), message: form.get("message") });
-    setStatus(result.success ? "ready" : "invalid");
+    if (!result.success) { setStatus("invalid"); return; }
+    setStatus("sending");
+    try {
+      const response = await send({ data: result.data });
+      if (response.ok) { setStatus("sent"); formEl.reset(); } else setStatus("error");
+    } catch {
+      setStatus("error");
+    }
   }
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[58svh] overflow-hidden"><img src={heroAsset.url} alt="A health centre serving communities in North Kivu" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-night/65" /><div className="relative mx-auto flex min-h-[58svh] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-8 md:pb-20"><p className="eyebrow text-cyan">Contact</p><h1 className="mt-5 max-w-[12ch] font-display text-[clamp(3rem,7vw,6rem)] font-extrabold leading-none text-cream">Get in touch.</h1><p className="mt-5 max-w-xl text-lg leading-relaxed text-cream/75">Connect with our team in Goma to learn, partner or stand alongside the communities we serve.</p></div></section>
