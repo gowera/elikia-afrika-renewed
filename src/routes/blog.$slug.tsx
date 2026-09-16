@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Facebook, Linkedin, Link2, Share2, Twitter, X } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import { getBlogPost } from "../lib/blog.functions";
 
@@ -52,7 +54,68 @@ function ArticlePage() {
 
     <section className="bg-cream"><div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-24">
       <div className="post-content space-y-5 text-lg leading-relaxed text-night/75" dangerouslySetInnerHTML={{ __html: post.content }} />
-      <Link to="/get-involved" className="mt-12 inline-flex rounded-full bg-cyan px-6 py-3.5 font-semibold text-night transition-colors hover:bg-night hover:text-cream">Get involved</Link>
+
+      <div className="mt-12 border-t border-night/10 pt-8">
+        <p className="eyebrow text-bordeaux">Share this article</p>
+        <ShareBar title={post.title} url={`/blog/${post.slug}`} />
+      </div>
+
+      <Link to="/get-involved" className="mt-10 inline-flex rounded-full bg-cyan px-6 py-3.5 font-semibold text-night transition-colors hover:bg-night hover:text-cream">Get involved</Link>
     </div></section>
   </main></SiteShell>;
+}
+
+function ShareBar({ title, url }: { title: string; url: string }) {
+  const [origin, setOrigin] = useState<string>("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  const fullUrl = origin ? `${origin}${url}` : url;
+  const enc = encodeURIComponent(fullUrl);
+  const encTitle = encodeURIComponent(title);
+
+  const links = [
+    { label: "Facebook", icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${enc}` },
+    { label: "X", icon: X, href: `https://twitter.com/intent/tweet?url=${enc}&text=${encTitle}` },
+    { label: "WhatsApp", icon: Share2, href: `https://wa.me/?text=${encTitle}%20${enc}` },
+    { label: "LinkedIn", icon: Linkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc}` },
+  ];
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(fullUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-3">
+      {links.map(({ label, icon: Icon, href }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Share on ${label}`}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-night/15 text-night/70 transition-colors hover:border-cyan hover:bg-cyan hover:text-night"
+        >
+          <Icon size={18} />
+        </a>
+      ))}
+      <button
+        type="button"
+        onClick={copy}
+        aria-label="Copy link"
+        className="inline-flex h-11 items-center gap-2 rounded-full border border-night/15 px-4 text-sm font-semibold text-night/70 transition-colors hover:border-cyan hover:bg-cyan hover:text-night"
+      >
+        <Link2 size={18} /> {copied ? "Link copied" : "Copy link"}
+      </button>
+    </div>
+  );
 }

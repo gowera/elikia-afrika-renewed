@@ -30,11 +30,11 @@ function HomePage() {
         <section className="relative isolate min-h-[92svh] overflow-hidden">
           <img src={heroAsset.url} alt="Residents walking along a street in Goma" width={1024} height={771} className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-night/60" />
-          <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-end px-5 pb-16 pt-36 sm:px-8 md:pb-24">
-            <p className="rise eyebrow text-cyan">Elikia Afrika · Goma, DRC</p>
-            <h1 className="rise mt-6 max-w-[14ch] text-balance font-display text-[clamp(3rem,7vw,6.8rem)] font-extrabold leading-[0.94] text-cream [animation-delay:80ms]">Building communities that stand for peace and dignity.</h1>
-            <p className="rise mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-cream/85 [animation-delay:160ms] md:text-xl">Our work equips children, youth and women with access to education, protection from violence and mental health support, fostering sustainable development in the Democratic Republic of the Congo.</p>
-            <Link to="/what-we-do" className="rise mt-9 inline-flex w-fit items-center gap-2 rounded-full bg-cyan px-7 py-3.5 font-semibold text-night transition-colors hover:bg-cream [animation-delay:240ms]">Know more <ArrowRight size={17} /></Link>
+          <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-end px-5 pb-14 pt-32 sm:px-8 sm:pb-16 md:pb-24">
+            <p className="rise eyebrow text-cyan text-[0.65rem] sm:text-xs">Elikia Afrika · Goma, DRC</p>
+            <h1 className="rise mt-4 max-w-[14ch] text-balance font-display text-[clamp(2rem,9vw,6.8rem)] font-extrabold leading-[1.02] text-cream sm:leading-[0.96] [animation-delay:80ms]">Building communities that stand for peace and dignity.</h1>
+            <p className="rise mt-5 max-w-2xl text-pretty text-base leading-relaxed text-cream/85 [animation-delay:160ms] sm:text-lg md:text-xl">Our work equips children, youth and women with access to education, protection from violence and mental health support, fostering sustainable development in the Democratic Republic of the Congo.</p>
+            <Link to="/what-we-do" className="rise mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-night transition-colors hover:bg-cream sm:mt-9 sm:px-7 sm:py-3.5 sm:text-base [animation-delay:240ms]">Know more <ArrowRight size={17} /></Link>
           </div>
         </section>
 
