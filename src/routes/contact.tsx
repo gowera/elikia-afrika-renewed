@@ -21,7 +21,6 @@ export const Route = createFileRoute("/contact")({
 const contactSchema = z.object({ first: z.string().trim().min(1).max(80), last: z.string().trim().min(1).max(80), email: z.string().trim().email().max(255), message: z.string().trim().min(1).max(2000) });
 
 function ContactPage() {
-  const send = useServerFn(sendContactMessage);
   const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "sent" | "error">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
