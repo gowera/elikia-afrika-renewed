@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ActionButton } from "../components/action-button";
 import { SiteShell } from "../components/site-shell";
-import { sendContactMessage } from "../lib/contact.functions";
+import { sendContactMessage } from "../lib/contact";
 import heroAsset from "../assets/health-centre.asset.json";
 
 export const Route = createFileRoute("/contact")({
