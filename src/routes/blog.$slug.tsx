@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Facebook, Linkedin, Link2, Share2, Twitter, X } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
-import { getBlogPost } from "../lib/blog.functions";
+import { getBlogPost } from "../lib/blog";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
-    const post = await getBlogPost({ data: { slug: params.slug } });
+    const post = await getBlogPost(params.slug);
     if (!post) throw notFound();
     return post;
   },

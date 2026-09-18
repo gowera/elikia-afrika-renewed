@@ -1,5 +1,3 @@
-import { createServerFn } from "@tanstack/react-start";
-
 const API = "https://elikiafrika.org/wp-json/wp/v2";
 
 export type BlogPost = {
@@ -50,7 +48,7 @@ function toPost(post: WpPost): BlogPost {
   };
 }
 
-export const listBlogPosts = createServerFn({ method: "GET" }).handler(async (): Promise<BlogPost[]> => {
+export async function listBlogPosts(): Promise<BlogPost[]> {
   try {
     const response = await fetch(`${API}/posts?per_page=20&_embed=1`, { headers: { accept: "application/json" } });
     if (!response.ok) return [];
@@ -59,19 +57,17 @@ export const listBlogPosts = createServerFn({ method: "GET" }).handler(async ():
   } catch {
     return [];
   }
-});
+}
 
-export const getBlogPost = createServerFn({ method: "GET" })
-  .inputValidator((data: { slug: string }) => ({ slug: String(data.slug).slice(0, 200) }))
-  .handler(async ({ data }): Promise<BlogPost | null> => {
-    try {
-      const response = await fetch(`${API}/posts?slug=${encodeURIComponent(data.slug)}&_embed=1`, {
-        headers: { accept: "application/json" },
-      });
-      if (!response.ok) return null;
-      const posts = (await response.json()) as WpPost[];
-      return posts[0] ? toPost(posts[0]) : null;
-    } catch {
-      return null;
-    }
-  });
+export async function getBlogPost(slug: string): Promise<BlogPost | null> {
+  try {
+    const response = await fetch(`${API}/posts?slug=${encodeURIComponent(slug.slice(0, 200))}&_embed=1`, {
+      headers: { accept: "application/json" },
+    });
+    if (!response.ok) return null;
+    const posts = (await response.json()) as WpPost[];
+    return posts[0] ? toPost(posts[0]) : null;
+  } catch {
+    return null;
+  }
+}

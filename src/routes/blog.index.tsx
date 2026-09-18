@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "../components/site-shell";
-import { listBlogPosts } from "../lib/blog.functions";
+import { listBlogPosts } from "../lib/blog";
 import heroAsset from "../assets/elikia-volunteers.jpg.asset.json";
 
 export const Route = createFileRoute("/blog/")({

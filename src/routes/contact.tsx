@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ActionButton } from "../components/action-button";
 import { SiteShell } from "../components/site-shell";
-import { sendContactMessage } from "../lib/contact.functions";
+import { sendContactMessage } from "../lib/contact";
 import heroAsset from "../assets/health-centre.asset.json";
 
 export const Route = createFileRoute("/contact")({
@@ -22,7 +21,6 @@ export const Route = createFileRoute("/contact")({
 const contactSchema = z.object({ first: z.string().trim().min(1).max(80), last: z.string().trim().min(1).max(80), email: z.string().trim().email().max(255), message: z.string().trim().min(1).max(2000) });
 
 function ContactPage() {
-  const send = useServerFn(sendContactMessage);
   const [status, setStatus] = useState<"idle" | "invalid" | "sending" | "sent" | "error">("idle");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -33,7 +31,7 @@ function ContactPage() {
     if (!result.success) { setStatus("invalid"); return; }
     setStatus("sending");
     try {
-      const response = await send({ data: result.data });
+      const response = await sendContactMessage(result.data);
       if (response.ok) { setStatus("sent"); formEl.reset(); } else setStatus("error");
     } catch {
       setStatus("error");
