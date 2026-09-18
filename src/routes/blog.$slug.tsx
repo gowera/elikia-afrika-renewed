@@ -6,7 +6,7 @@ import { getBlogPost } from "../lib/blog";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
-    const post = await getBlogPost({ data: { slug: params.slug } });
+    const post = await getBlogPost(params.slug);
     if (!post) throw notFound();
     return post;
   },
