@@ -31,7 +31,7 @@ function ContactPage() {
     if (!result.success) { setStatus("invalid"); return; }
     setStatus("sending");
     try {
-      const response = await send({ data: result.data });
+      const response = await sendContactMessage(result.data);
       if (response.ok) { setStatus("sent"); formEl.reset(); } else setStatus("error");
     } catch {
       setStatus("error");
