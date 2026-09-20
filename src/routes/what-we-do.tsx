@@ -1,11 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "../lib/router";
 import { ArrowRight, BriefcaseBusiness, Earth, Landmark, MessageCircle, Mic2, ShieldCheck } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/kibumba-fields.asset.json";
 import villageAsset from "../assets/nyiragongo-village.asset.json";
 import familiesAsset from "../assets/displaced-families.asset.json";
 
-export const Route = createFileRoute("/what-we-do")({
+/*
   head: () => ({ meta: [
     { title: "What We Do | Elikia Afrika" },
     { name: "description", content: "Explore Elikia Afrika's leadership, peacebuilding, environmental, civic education, entrepreneurship and communication programs." },
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/what-we-do")({
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: WhatWeDoPage,
-});
+*/
 
 const pillars = [
   { icon: Landmark, title: "Leadership & Governance", subtitle: "Ethical and Transformative Leadership in Africa", points: ["Explore principles of servant and transformative leadership.", "Understand governance systems and accountability.", "Build skills for ethical decision-making."] },
@@ -25,7 +25,7 @@ const pillars = [
   { icon: Mic2, title: "Public Speaking & Communication", subtitle: "Voice for Change", points: ["Structure and delivery of speeches.", "Body language, tone and audience engagement.", "Digital well-being training.", "Overcome stage fear and use storytelling."] },
 ];
 
-function WhatWeDoPage() {
+export function WhatWeDoPage() {
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[70svh] overflow-hidden"><img src={heroAsset.url} alt="Cultivated fields in Kibumba, North Kivu" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-night/55" /><div className="relative mx-auto flex min-h-[70svh] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-8 md:pb-20"><p className="eyebrow text-cyan">What we do</p><h1 className="mt-5 max-w-[14ch] text-balance font-display text-[clamp(3rem,7vw,6rem)] font-extrabold leading-none text-cream">Building a new generation of ethical leaders.</h1></div></section>
 

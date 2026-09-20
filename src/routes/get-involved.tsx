@@ -1,10 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "../lib/router";
 import { HandHeart, HeartHandshake, Megaphone, Users } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/idp-classroom.asset.json";
 import supportAsset from "../assets/elikia-women.jpg.asset.json";
 
-export const Route = createFileRoute("/get-involved")({
+/*
   head: () => ({ meta: [
     { title: "Get Involved | Elikia Afrika" },
     { name: "description", content: "Volunteer, partner, donate or amplify our voice: stand with children, youth and women building peace and dignity in eastern DR Congo." },
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/get-involved")({
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: GetInvolvedPage,
-});
+*/
 
 const ways = [
   { icon: Users, title: "Volunteer with us", text: "Join our teams in Goma or support remotely with training, mentorship, translation, design or research skills." },
@@ -28,7 +28,7 @@ const steps = [
   ["03", "You join the work", "You are welcomed, briefed and connected with the community you will serve."],
 ];
 
-function GetInvolvedPage() {
+export function GetInvolvedPage() {
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[62svh] overflow-hidden">
       <img src={heroAsset.url} alt="Children in a classroom at a displacement site near Goma" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" />

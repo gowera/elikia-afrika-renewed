@@ -1,4 +1,7 @@
+import { z } from "zod";
+
 const API = "https://elikiafrika.org/wp-json/wp/v2";
+const REQUEST_TIMEOUT_MS = 10_000;
 
 export type BlogPost = {
   id: number;
@@ -11,15 +14,42 @@ export type BlogPost = {
   imageAlt: string;
 };
 
-type WpPost = {
-  id: number;
-  slug: string;
-  date: string;
-  title: { rendered: string };
-  excerpt: { rendered: string };
-  content: { rendered: string };
-  _embedded?: { "wp:featuredmedia"?: Array<{ source_url?: string; alt_text?: string }> };
-};
+const wpPostSchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  date: z.string(),
+  title: z.object({ rendered: z.string() }),
+  excerpt: z.object({ rendered: z.string() }),
+  content: z.object({ rendered: z.string() }),
+  _embedded: z.object({
+    "wp:featuredmedia": z.array(z.object({
+      source_url: z.string().optional(),
+      alt_text: z.string().optional(),
+    })).optional(),
+  }).optional(),
+});
+
+const wpPostsSchema = z.array(wpPostSchema);
+
+type WpPost = z.infer<typeof wpPostSchema>;
+
+async function fetchPosts(url: string): Promise<WpPost[]> {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(url, {
+      headers: { accept: "application/json" },
+      signal: controller.signal,
+    });
+    if (!response.ok) return [];
+    const payload: unknown = await response.json();
+    const result = wpPostsSchema.safeParse(payload);
+    return result.success ? result.data : [];
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 function stripTags(html: string) {
   return html
@@ -50,10 +80,7 @@ function toPost(post: WpPost): BlogPost {
 
 export async function listBlogPosts(): Promise<BlogPost[]> {
   try {
-    const response = await fetch(`${API}/posts?per_page=20&_embed=1`, { headers: { accept: "application/json" } });
-    if (!response.ok) return [];
-    const posts = (await response.json()) as WpPost[];
-    return posts.map(toPost);
+    return (await fetchPosts(`${API}/posts?per_page=20&_embed=1`)).map(toPost);
   } catch {
     return [];
   }
@@ -61,11 +88,7 @@ export async function listBlogPosts(): Promise<BlogPost[]> {
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   try {
-    const response = await fetch(`${API}/posts?slug=${encodeURIComponent(slug.slice(0, 200))}&_embed=1`, {
-      headers: { accept: "application/json" },
-    });
-    if (!response.ok) return null;
-    const posts = (await response.json()) as WpPost[];
+    const posts = await fetchPosts(`${API}/posts?slug=${encodeURIComponent(slug.slice(0, 200))}&_embed=1`);
     return posts[0] ? toPost(posts[0]) : null;
   } catch {
     return null;

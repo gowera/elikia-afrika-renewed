@@ -1,37 +1,11 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { Facebook, Linkedin, Link2, Share2, Twitter, X } from "lucide-react";
+import { Link } from "../lib/router";
+import { Facebook, Linkedin, Link2, Share2, X } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
-import { getBlogPost } from "../lib/blog";
+import type { BlogPost } from "../lib/blog";
+import { sanitizeHtml } from "../lib/sanitize-html";
 
-export const Route = createFileRoute("/blog/$slug")({
-  loader: async ({ params }) => {
-    const post = await getBlogPost(params.slug);
-    if (!post) throw notFound();
-    return post;
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return { meta: [{ title: "Article unavailable | Elikia Afrika" }, { name: "robots", content: "noindex" }] };
-    }
-    const description = loaderData.excerpt.slice(0, 155);
-    return { meta: [
-      { title: `${loaderData.title} | Elikia Afrika` },
-      { name: "description", content: description },
-      { property: "og:title", content: loaderData.title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-      ...(loaderData.image
-        ? [{ property: "og:image", content: loaderData.image }, { name: "twitter:image", content: loaderData.image }]
-        : []),
-    ] };
-  },
-  notFoundComponent: ArticleNotFound,
-  component: ArticlePage,
-});
-
-function ArticleNotFound() {
+export function ArticleNotFound() {
   return <SiteShell><main className="pt-20"><section className="mx-auto max-w-3xl px-5 py-32 text-center sm:px-8">
     <h1 className="font-display text-4xl font-bold">Article not found</h1>
     <p className="mt-4 text-night/65">This article may have been moved or removed.</p>
@@ -39,8 +13,7 @@ function ArticleNotFound() {
   </section></main></SiteShell>;
 }
 
-function ArticlePage() {
-  const post = Route.useLoaderData();
+export function ArticlePage({ post }: { post: BlogPost }) {
   const date = new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   return <SiteShell><main className="pt-20">
@@ -53,7 +26,7 @@ function ArticlePage() {
     {post.image && <img src={post.image} alt={post.imageAlt} className="aspect-[21/9] w-full object-cover" />}
 
     <section className="bg-cream"><div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-24">
-      <div className="post-content space-y-5 text-lg leading-relaxed text-night/75" dangerouslySetInnerHTML={{ __html: post.content }} />
+      <div className="post-content space-y-5 text-lg leading-relaxed text-night/75" dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }} />
 
       <div className="mt-12 border-t border-night/10 pt-8">
         <p className="eyebrow text-bordeaux">Share this article</p>

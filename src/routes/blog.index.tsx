@@ -1,9 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "../lib/router";
 import { SiteShell } from "../components/site-shell";
-import { listBlogPosts } from "../lib/blog";
+import type { BlogPost } from "../lib/blog";
 import heroAsset from "../assets/elikia-volunteers.jpg.asset.json";
 
-export const Route = createFileRoute("/blog/")({
+/*
   head: () => ({ meta: [
     { title: "Blog | Elikia Afrika" },
     { name: "description", content: "Stories, field updates and reflections from Elikia Afrika on peace, leadership and dignity in eastern DR Congo." },
@@ -13,14 +13,13 @@ export const Route = createFileRoute("/blog/")({
   ] }),
   loader: () => listBlogPosts(),
   component: BlogIndex,
-});
+*/
 
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
-function BlogIndex() {
-  const posts = Route.useLoaderData();
+export function BlogIndexPage({ posts }: { posts: BlogPost[] }) {
 
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[52svh] overflow-hidden">
@@ -45,7 +44,7 @@ function BlogIndex() {
                 <time dateTime={post.date} className="eyebrow text-bordeaux">{formatDate(post.date)}</time>
                 <h2 className="mt-3 font-display text-2xl font-semibold leading-snug">{post.title}</h2>
                 <p className="mt-3 line-clamp-4 leading-relaxed text-night/65">{post.excerpt}</p>
-                <Link to="/blog/$slug" params={{ slug: post.slug }} className="mt-6 w-fit rounded-full bg-night px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-bordeaux">
+                <Link to={`/blog/${post.slug}`} className="mt-6 w-fit rounded-full bg-night px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-bordeaux">
                   Read article
                 </Link>
               </div>

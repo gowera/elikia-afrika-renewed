@@ -1,10 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/goma-cart.asset.json";
 import farmerAsset from "../assets/kibumba-farmer.asset.json";
 import homesAsset from "../assets/kibumba-homes.asset.json";
 
-export const Route = createFileRoute("/who-we-are")({
+/*
   head: () => ({ meta: [
     { title: "Who We Are | Elikia Afrika" },
     { name: "description", content: "Meet Elikia Afrika, a grassroots initiative empowering children, youth and women in conflict-affected communities in eastern DRC." },
@@ -13,7 +12,7 @@ export const Route = createFileRoute("/who-we-are")({
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: WhoWeArePage,
-});
+*/
 
 const values = [
   ["01", "Responsibility & Integrity", "We act with honesty, transparency and compassion, serving communities with accountability and purpose."],
@@ -22,7 +21,7 @@ const values = [
   ["04", "Hope & Sustainability", "Inspired by Elikia—meaning hope—we nurture resilience and protect the environment for a just and sustainable future."],
 ];
 
-function WhoWeArePage() {
+export function WhoWeArePage() {
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[70svh] overflow-hidden"><img src={heroAsset.url} alt="A young resident transporting a wooden cart through Goma" width={1024} height={771} className="absolute inset-0 h-full w-full object-cover" /><div className="absolute inset-0 bg-night/60" /><div className="relative mx-auto flex min-h-[70svh] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-8 md:pb-20"><p className="eyebrow text-cyan">Who we are</p><h1 className="mt-5 max-w-[13ch] text-balance font-display text-[clamp(3rem,7vw,6rem)] font-extrabold leading-none text-cream">Grassroots hope, born in Goma.</h1></div></section>
 

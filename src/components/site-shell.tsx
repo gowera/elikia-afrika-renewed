@@ -1,7 +1,7 @@
-import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Menu, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import logoAsset from "../assets/elikia-afrika-logo.png.asset.json";
+import { Link } from "../lib/router";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -26,7 +26,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </Link>
           <nav className="hidden items-center gap-7 text-sm text-cream/75 lg:flex" aria-label="Main navigation">
             {navItems.map((item) => (
-              <Link key={item.to} to={item.to} activeProps={{ className: "text-cyan" }} className="transition-colors hover:text-cyan">
+              <Link key={item.to} to={item.to} className="transition-colors hover:text-cyan">
                 {item.label}
               </Link>
             ))}

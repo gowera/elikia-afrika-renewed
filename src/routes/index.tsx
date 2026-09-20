@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "../lib/router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/goma-street.asset.json";
@@ -7,7 +7,7 @@ import classroomAsset from "../assets/idp-classroom.asset.json";
 import healthAsset from "../assets/health-centre.asset.json";
 import fieldsAsset from "../assets/kibumba-fields.asset.json";
 
-export const Route = createFileRoute("/")({
+/*
   head: () => ({
     meta: [
       { title: "Elikia Afrika | Peace and Dignity in Eastern DRC" },
@@ -19,11 +19,11 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: HomePage,
-});
+*/
 
 const impact = [["1000+", "Community supporters"], ["30+", "Community activities"], ["50+", "Children assisted"], ["50+", "Youth programs & trainings"]];
 
-function HomePage() {
+export function HomePage() {
   return (
     <SiteShell>
       <main className="overflow-x-hidden">
