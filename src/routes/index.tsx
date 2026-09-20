@@ -1,11 +1,17 @@
+import { useEffect, useState } from "react";
 import { Link } from "../lib/router";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
-import heroAsset from "../assets/goma-street.asset.json";
 import contextAsset from "../assets/idp-camp.asset.json";
 import classroomAsset from "../assets/idp-classroom.asset.json";
 import healthAsset from "../assets/health-centre.asset.json";
 import fieldsAsset from "../assets/kibumba-fields.asset.json";
+
+const heroSlides = [
+  { src: "/assets/ELIE-COUNTRY-17-04-2025-1-1024x771.jpg", alt: "Goma and the surrounding hills" },
+  { src: "/assets/ELIE-COUNTRY-17-04-2025-16-1024x771.jpg", alt: "A street in Goma" },
+  { src: "/assets/ELIE-PROJECT_05-17-04-2025-2-scaled.jpg", alt: "Elikia Afrika team members in Goma" },
+] as const;
 
 /*
   head: () => ({
@@ -24,17 +30,50 @@ import fieldsAsset from "../assets/kibumba-fields.asset.json";
 const impact = [["1000+", "Community supporters"], ["30+", "Community activities"], ["50+", "Children assisted"], ["50+", "Youth programs & trainings"]];
 
 export function HomePage() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 6000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <SiteShell>
       <main className="overflow-x-hidden">
         <section className="relative isolate min-h-[92svh] overflow-hidden">
-          <img src={heroAsset.url} alt="Residents walking along a street in Goma" width={1024} height={771} className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0" aria-label="Elikia Afrika field images" aria-live="polite">
+            {heroSlides.map((slide, index) => (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={slide.alt}
+                width={2560}
+                height={1920}
+                className={`hero-slide absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${index === activeSlide ? "opacity-100" : "opacity-0"}`}
+                fetchPriority={index === 0 ? "high" : "auto"}
+              />
+            ))}
+          </div>
           <div className="absolute inset-0 bg-night/60" />
           <div className="relative mx-auto flex min-h-[92svh] max-w-7xl flex-col justify-end px-5 pb-14 pt-32 sm:px-8 sm:pb-16 md:pb-24">
             <p className="rise eyebrow text-cyan text-[0.65rem] sm:text-xs">Elikia Afrika · Goma, DRC</p>
             <h1 className="rise mt-4 max-w-[14ch] text-balance font-display text-[clamp(2rem,9vw,6.8rem)] font-extrabold leading-[1.02] text-cream sm:leading-[0.96] [animation-delay:80ms]">Building communities that stand for peace and dignity.</h1>
             <p className="rise mt-5 max-w-2xl text-pretty text-base leading-relaxed text-cream/85 [animation-delay:160ms] sm:text-lg md:text-xl">Our work equips children, youth and women with access to education, protection from violence and mental health support, fostering sustainable development in the Democratic Republic of the Congo.</p>
             <Link to="/what-we-do" className="rise mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-cyan px-6 py-3 text-sm font-semibold text-night transition-colors hover:bg-cream sm:mt-9 sm:px-7 sm:py-3.5 sm:text-base [animation-delay:240ms]">Know more <ArrowRight size={17} /></Link>
+          </div>
+          <div className="absolute bottom-7 right-5 z-10 flex gap-2 sm:right-8" aria-label="Choose hero image">
+            {heroSlides.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                aria-label={`Show image ${index + 1}`}
+                aria-current={index === activeSlide}
+                onClick={() => setActiveSlide(index)}
+                className={`h-2.5 rounded-full transition-all ${index === activeSlide ? "w-9 bg-cyan" : "w-2.5 bg-cream/70 hover:bg-cream"}`}
+              />
+            ))}
           </div>
         </section>
 

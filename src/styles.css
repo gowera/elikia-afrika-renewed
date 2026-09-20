@@ -179,4 +179,5 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise { animation: none; }
+  .hero-slide { transition: none; }
 }
