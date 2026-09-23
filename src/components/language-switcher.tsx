@@ -1,19 +1,10 @@
 import { useEffect } from "react";
+import { Languages } from "lucide-react";
 
 const supportedLanguages = ["en", "fr", "sw", "es", "de", "it", "nl", "pt"];
 
-function browserLanguage() {
-  const language = navigator.language.split("-")[0].toLowerCase();
-  return supportedLanguages.includes(language) ? language : "en";
-}
-
 export function LanguageSwitcher() {
   useEffect(() => {
-    const language = browserLanguage();
-    if (language !== "en" && !document.cookie.includes("googtrans=")) {
-      document.cookie = `googtrans=/en/${language}; path=/`;
-    }
-
     window.googleTranslateElementInit = () => {
       new window.google.translate.TranslateElement({
         pageLanguage: "en",
@@ -33,7 +24,11 @@ export function LanguageSwitcher() {
     }
   }, []);
 
-  return <div id="google_translate_element" className="language-switcher" aria-label="Choose language" />;
+  return <div className="language-switcher" aria-label="Choose language">
+    <Languages className="language-switcher-icon" size={18} aria-hidden="true" />
+    <span className="language-switcher-label">Translate</span>
+    <div id="google_translate_element" className="language-switcher-widget" />
+  </div>;
 }
 
 declare global {
