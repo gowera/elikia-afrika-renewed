@@ -4,9 +4,11 @@ import { ArticlePage, ArticleNotFound } from "./routes/blog.$slug";
 import { ContactPage } from "./routes/contact";
 import { GetInvolvedPage } from "./routes/get-involved";
 import { HomePage } from "./routes/index";
+import { NewslettersPage } from "./routes/newsletters";
+import { VolunteerPage } from "./routes/volunteer";
 import { WhatWeDoPage } from "./routes/what-we-do";
 import { WhoWeArePage } from "./routes/who-we-are";
-import { getBlogPost, listBlogPosts, type BlogPost } from "./lib/blog";
+import { getBlogPost, listBlogPosts, listNewsletterPosts, type BlogPost } from "./lib/blog";
 
 function currentPath() {
   const hashPath = window.location.hash.slice(1);
@@ -18,6 +20,7 @@ export default function App() {
   const [path, setPath] = useState(currentPath);
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [article, setArticle] = useState<BlogPost | null>(null);
+  const [newsletterPosts, setNewsletterPosts] = useState<BlogPost[]>([]);
 
   useEffect(() => {
     const handleNavigation = () => setPath(currentPath());
@@ -31,6 +34,7 @@ export default function App() {
 
   useEffect(() => {
     if (path === "/blog") void listBlogPosts().then(setPosts);
+    if (path === "/newsletters") void listNewsletterPosts().then(setNewsletterPosts);
     if (path.startsWith("/blog/") && path !== "/blog") {
       void getBlogPost(decodeURIComponent(path.slice("/blog/".length))).then(setArticle);
     } else {
@@ -39,7 +43,7 @@ export default function App() {
   }, [path]);
 
   useEffect(() => {
-    document.title = path === "/" ? "Elikia Afrika | Peace and Dignity in Eastern DRC" : "Elikia Afrika";
+    document.title = path === "/" ? "Elikia Afrika | Peace and Dignity in Eastern DRC" : path === "/newsletters" ? "Newsletters | Elikia Afrika" : path === "/volunteer" ? "Volunteer | Elikia Afrika" : "Elikia Afrika";
   }, [path]);
 
   if (path === "/") return <HomePage />;
@@ -47,6 +51,8 @@ export default function App() {
   if (path === "/what-we-do") return <WhatWeDoPage />;
   if (path === "/contact") return <ContactPage />;
   if (path === "/get-involved") return <GetInvolvedPage />;
+  if (path === "/volunteer") return <VolunteerPage />;
+  if (path === "/newsletters") return <NewslettersPage posts={newsletterPosts} />;
   if (path === "/blog") return <BlogIndexPage posts={posts} />;
   if (path.startsWith("/blog/")) return article ? <ArticlePage post={article} /> : <ArticleNotFound />;
   return <ArticleNotFound />;

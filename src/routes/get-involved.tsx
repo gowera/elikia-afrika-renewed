@@ -1,5 +1,5 @@
 import { Link } from "../lib/router";
-import { HandHeart, HeartHandshake, Megaphone, Users } from "lucide-react";
+import { ArrowRight, HandHeart, HeartHandshake, Megaphone, Users } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/idp-classroom.asset.json";
 import supportAsset from "../assets/elikia-women.jpg.asset.json";
@@ -16,10 +16,10 @@ import supportAsset from "../assets/elikia-women.jpg.asset.json";
 */
 
 const ways = [
-  { icon: Users, title: "Volunteer with us", text: "Join our teams in Goma or support remotely with training, mentorship, translation, design or research skills." },
-  { icon: HeartHandshake, title: "Partner with us", text: "Schools, associations, companies and institutions can co-create programmes on leadership, peace and the environment." },
-  { icon: HandHeart, title: "Give", text: "Your gift funds school kits, psychosocial support, dialogue sessions and training for young leaders and women." },
-  { icon: Megaphone, title: "Amplify our voice", text: "Share our stories, invite us to speak and help the realities of eastern DRC reach decision-makers." },
+  { icon: Users, title: "Volunteer with us", text: "Join our teams in Goma or support remotely with training, mentorship, translation, design or research skills.", action: "Apply to volunteer", to: "/volunteer" },
+  { icon: HeartHandshake, title: "Partner with us", text: "Schools, associations, companies and institutions can co-create programmes on leadership, peace and the environment.", action: "Contact the team", to: "/contact" },
+  { icon: HandHeart, title: "Give", text: "Your gift funds school kits, psychosocial support, dialogue sessions and training for young leaders and women.", action: "Donate", to: "/contact" },
+  { icon: Megaphone, title: "Amplify our voice", text: "Share our stories, invite us to speak and help the realities of eastern DRC reach decision-makers.", action: "Contact the team", to: "/contact" },
 ];
 
 const steps = [
@@ -44,11 +44,12 @@ export function GetInvolvedPage() {
       <p className="eyebrow text-bordeaux">Four ways to act</p>
       <h2 className="mt-4 max-w-[18ch] font-display text-4xl font-bold md:text-5xl">Choose the way that fits you.</h2>
       <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-night/10 bg-night/10 md:grid-cols-2">
-        {ways.map(({ icon: Icon, title, text }) => (
+        {ways.map(({ icon: Icon, title, text, action, to }) => (
           <article key={title} className="bg-background p-7 md:p-9">
             <span className="grid size-12 place-items-center rounded-full bg-night text-cyan"><Icon size={22} /></span>
             <h3 className="mt-7 font-display text-2xl font-semibold">{title}</h3>
             <p className="mt-3 leading-relaxed text-night/65">{text}</p>
+            <Link to={to} className="mt-6 inline-flex items-center gap-2 rounded-full bg-night px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:bg-bordeaux">{action}<ArrowRight size={16} /></Link>
           </article>
         ))}
       </div>

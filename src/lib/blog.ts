@@ -30,6 +30,8 @@ const wpPostSchema = z.object({
 });
 
 const wpPostsSchema = z.array(wpPostSchema);
+const wpCategorySchema = z.object({ id: z.number(), slug: z.string() });
+const wpCategoriesSchema = z.array(wpCategorySchema);
 
 type WpPost = z.infer<typeof wpPostSchema>;
 
@@ -81,6 +83,20 @@ function toPost(post: WpPost): BlogPost {
 export async function listBlogPosts(): Promise<BlogPost[]> {
   try {
     return (await fetchPosts(`${API}/posts?per_page=20&_embed=1`)).map(toPost);
+  } catch {
+    return [];
+  }
+}
+
+export async function listNewsletterPosts(): Promise<BlogPost[]> {
+  try {
+    const categoriesResponse = await fetch(`${API}/categories?slug=newsletters`, { headers: { accept: "application/json" } });
+    if (!categoriesResponse.ok) return [];
+    const categoriesPayload: unknown = await categoriesResponse.json();
+    const categories = wpCategoriesSchema.safeParse(categoriesPayload);
+    const categoryId = categories.success ? categories.data[0]?.id : undefined;
+    if (!categoryId) return [];
+    return (await fetchPosts(`${API}/posts?categories=${categoryId}&per_page=50&_embed=1`)).map(toPost);
   } catch {
     return [];
   }

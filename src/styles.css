@@ -155,6 +155,11 @@
     scroll-behavior: smooth;
   }
 
+  .goog-te-banner-frame { display: none !important; }
+  body { top: 0 !important; }
+  .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
+  .goog-te-gadget .goog-te-combo { margin: 0; border: 1px solid oklch(0.985 0.008 211 / 20%); border-radius: 999px; background: oklch(0.25 0.055 213.5); color: oklch(0.985 0.008 211); padding: 0.5rem 0.7rem; font: inherit; font-size: 0.75rem; }
+
   ::selection { background: var(--cyan); color: var(--night); }
 }
 
