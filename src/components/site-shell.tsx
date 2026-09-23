@@ -39,7 +39,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <img src={logoAsset.url} alt="Elikia Afrika" width={52} height={52} className="size-12 shrink-0 rounded-md object-cover" />
             <div className="min-w-0 leading-none">
               <span className="block truncate font-display text-lg font-semibold text-cream">Elikia Afrika</span>
-              <span className="mt-1.5 block truncate text-[10px] uppercase tracking-[0.22em] text-cyan">Goma · North Kivu</span>
             </div>
           </Link>
           <nav className="hidden items-center gap-7 text-sm text-cream/75 lg:flex" aria-label="Main navigation">
