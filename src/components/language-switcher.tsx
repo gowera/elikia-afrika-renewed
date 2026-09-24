@@ -26,7 +26,7 @@ export function LanguageSwitcher() {
 
   return <div className="language-switcher" aria-label="Choose language">
     <Languages className="language-switcher-icon" size={18} aria-hidden="true" />
-    <span className="language-switcher-label">Translate</span>
+    <span className="language-switcher-label">Languages</span>
     <div id="google_translate_element" className="language-switcher-widget" />
   </div>;
 }

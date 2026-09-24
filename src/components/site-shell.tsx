@@ -9,8 +9,8 @@ const navItems = [
   { label: "Home", to: "/" },
   { label: "Who we are", to: "/who-we-are" },
   { label: "What we do", to: "/what-we-do" },
+  { label: "Blog", to: "/blog" },
   { label: "Newsletters", to: "/newsletters" },
-  { label: "Get involved", to: "/get-involved" },
   { label: "Contact", to: "/contact" },
 ] as const;
 
@@ -102,7 +102,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </div>
             </address>
           </div>
-          <div className="mt-12 flex flex-col justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/40 sm:flex-row"><span>© 2026 Elikia Afrika. All rights reserved.</span><a href="https://oredytech.com" target="_blank" rel="noreferrer" className="hover:text-cream">Fièrement conçu par Oredy TECHNOLOGIES</a></div>
+          <div className="mt-12 border-t border-cream/10 pt-6 text-xs text-cream/40"><span>© 2026 Elikia Afrika. All rights reserved.</span></div>
         </div>
       </footer>
     </div>
