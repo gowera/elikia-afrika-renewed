@@ -158,9 +158,9 @@
   .goog-te-banner-frame { display: none !important; }
   body { top: 0 !important; }
   .goog-te-gadget { color: transparent !important; font-size: 0 !important; }
-  .language-switcher { position: relative; display: inline-flex; height: 2.5rem; min-width: 2.5rem; align-items: center; justify-content: center; gap: 0.45rem; overflow: hidden; border: 1px solid oklch(0.985 0.008 211 / 20%); border-radius: 999px; color: var(--cream); }
-  .language-switcher-label { padding: 0 0.8rem 0 0.15rem; font-size: 0.75rem; font-weight: 600; }
-  .language-switcher-widget { position: absolute; inset: 0; z-index: 1; opacity: 0; }
+  .language-switcher { position: relative; display: inline-flex; height: 2.5rem; min-width: 2.5rem; align-items: center; justify-content: center; gap: 0.45rem; border: 1px solid oklch(0.985 0.008 211 / 20%); border-radius: 999px; color: var(--cream); }
+  .language-switcher-label { pointer-events: none; padding: 0 0.8rem 0 0.15rem; font-size: 0.75rem; font-weight: 600; }
+  .language-switcher-widget { position: absolute; inset: 0; z-index: 1; opacity: 0.01; }
   .goog-te-gadget { height: 100%; }
   .goog-te-gadget .goog-te-combo { width: 100%; height: 100%; margin: 0; cursor: pointer; border: 0; border-radius: 999px; background: var(--night); color: var(--cream); font: inherit; outline: none; }
   .goog-te-gadget .goog-te-combo option { background: var(--night); color: var(--cream); }
