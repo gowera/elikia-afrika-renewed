@@ -6,7 +6,9 @@ const supportedLanguages = ["en", "fr", "sw", "es", "de", "it", "nl", "pt"];
 export function LanguageSwitcher() {
   useEffect(() => {
     window.googleTranslateElementInit = () => {
-      new window.google.translate.TranslateElement({
+      const translate = window.google?.translate;
+      if (!translate) return;
+      new translate.TranslateElement({
         pageLanguage: "en",
         includedLanguages: supportedLanguages.join(","),
         autoDisplay: false,
@@ -17,7 +19,7 @@ export function LanguageSwitcher() {
       const script = document.createElement("script");
       script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       script.async = true;
-      script.dataset.googleTranslate = "true";
+      script.dataset["googleTranslate"] = "true";
       document.body.appendChild(script);
     } else if (window.google?.translate) {
       window.googleTranslateElementInit();
