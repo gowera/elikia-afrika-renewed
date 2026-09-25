@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const API = "https://elikiafrika.org/wp-json/wp/v2";
+const API = import.meta.env.VITE_WORDPRESS_API || "/wp-api";
 const REQUEST_TIMEOUT_MS = 10_000;
 
 export type BlogPost = {
@@ -123,7 +123,7 @@ export async function listNewsletterPdfs(): Promise<NewsletterPdf[]> {
 
   try {
     while (page <= totalPages) {
-      const response = await fetch(`${API}/media?media_type=application/pdf&per_page=100&page=${page}&orderby=date&order=desc`, {
+      const response = await fetch(`${API}/media?media_type=application&per_page=100&page=${page}&orderby=date&order=desc`, {
         headers: { accept: "application/json" },
       });
       if (!response.ok) break;
@@ -133,7 +133,7 @@ export async function listNewsletterPdfs(): Promise<NewsletterPdf[]> {
       if (!media.success) break;
 
       totalPages = Number(response.headers.get("X-WP-TotalPages")) || totalPages;
-      pdfs.push(...media.data.map((item) => ({
+      pdfs.push(...media.data.filter((item) => item.mime_type === "application/pdf").map((item) => ({
         id: item.id,
         title: stripTags(item.title.rendered).replace(/[_-]+/g, " "),
         date: item.date,

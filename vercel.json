@@ -3,5 +3,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": null,
-  "rewrites": []
+  "rewrites": [
+    {
+      "source": "/wp-api/:path*",
+      "destination": "https://elikiafrika.org/wp-json/wp/v2/:path*"
+    }
+  ]
 }
