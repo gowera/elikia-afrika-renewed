@@ -14,6 +14,13 @@ export type BlogPost = {
   imageAlt: string;
 };
 
+export type NewsletterPdf = {
+  id: number;
+  title: string;
+  date: string;
+  url: string;
+};
+
 const wpPostSchema = z.object({
   id: z.number(),
   slug: z.string(),
@@ -32,6 +39,13 @@ const wpPostSchema = z.object({
 const wpPostsSchema = z.array(wpPostSchema);
 const wpCategorySchema = z.object({ id: z.number(), slug: z.string() });
 const wpCategoriesSchema = z.array(wpCategorySchema);
+const wpMediaSchema = z.array(z.object({
+  id: z.number(),
+  date: z.string(),
+  mime_type: z.string(),
+  source_url: z.string(),
+  title: z.object({ rendered: z.string() }),
+}));
 
 type WpPost = z.infer<typeof wpPostSchema>;
 
@@ -100,6 +114,38 @@ export async function listNewsletterPosts(): Promise<BlogPost[]> {
   } catch {
     return [];
   }
+}
+
+export async function listNewsletterPdfs(): Promise<NewsletterPdf[]> {
+  const pdfs: NewsletterPdf[] = [];
+  let page = 1;
+  let totalPages = 1;
+
+  try {
+    while (page <= totalPages) {
+      const response = await fetch(`${API}/media?media_type=application/pdf&per_page=100&page=${page}&orderby=date&order=desc`, {
+        headers: { accept: "application/json" },
+      });
+      if (!response.ok) break;
+
+      const payload: unknown = await response.json();
+      const media = wpMediaSchema.safeParse(payload);
+      if (!media.success) break;
+
+      totalPages = Number(response.headers.get("X-WP-TotalPages")) || totalPages;
+      pdfs.push(...media.data.map((item) => ({
+        id: item.id,
+        title: stripTags(item.title.rendered).replace(/[_-]+/g, " "),
+        date: item.date,
+        url: item.source_url,
+      })));
+      page += 1;
+    }
+  } catch {
+    return [];
+  }
+
+  return pdfs;
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {

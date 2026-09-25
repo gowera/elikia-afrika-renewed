@@ -8,7 +8,7 @@ import { NewslettersPage } from "./routes/newsletters";
 import { VolunteerPage } from "./routes/volunteer";
 import { WhatWeDoPage } from "./routes/what-we-do";
 import { WhoWeArePage } from "./routes/who-we-are";
-import { getBlogPost, listBlogPosts, listNewsletterPosts, type BlogPost } from "./lib/blog";
+import { getBlogPost, listBlogPosts, listNewsletterPdfs, listNewsletterPosts, type BlogPost, type NewsletterPdf } from "./lib/blog";
 
 function currentPath() {
   const hashPath = window.location.hash.slice(1);
@@ -21,6 +21,7 @@ export default function App() {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [article, setArticle] = useState<BlogPost | null>(null);
   const [newsletterPosts, setNewsletterPosts] = useState<BlogPost[]>([]);
+  const [newsletterPdfs, setNewsletterPdfs] = useState<NewsletterPdf[]>([]);
 
   useEffect(() => {
     const handleNavigation = () => setPath(currentPath());
@@ -34,7 +35,10 @@ export default function App() {
 
   useEffect(() => {
     if (path === "/blog") void listBlogPosts().then(setPosts);
-    if (path === "/newsletters") void listNewsletterPosts().then(setNewsletterPosts);
+    if (path === "/newsletters") {
+      void listNewsletterPosts().then(setNewsletterPosts);
+      void listNewsletterPdfs().then(setNewsletterPdfs);
+    }
     if (path.startsWith("/blog/") && path !== "/blog") {
       void getBlogPost(decodeURIComponent(path.slice("/blog/".length))).then(setArticle);
     } else {
@@ -52,7 +56,7 @@ export default function App() {
   if (path === "/contact") return <ContactPage />;
   if (path === "/get-involved") return <GetInvolvedPage />;
   if (path === "/volunteer") return <VolunteerPage />;
-  if (path === "/newsletters") return <NewslettersPage posts={newsletterPosts} />;
+  if (path === "/newsletters") return <NewslettersPage posts={newsletterPosts} pdfs={newsletterPdfs} />;
   if (path === "/blog") return <BlogIndexPage posts={posts} />;
   if (path.startsWith("/blog/")) return article ? <ArticlePage post={article} /> : <ArticleNotFound />;
   return <ArticleNotFound />;
