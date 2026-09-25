@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "../lib/router";
+import { assetUrl } from "../lib/asset-url";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import contextAsset from "../assets/idp-camp.asset.json";
@@ -8,9 +9,9 @@ import healthAsset from "../assets/health-centre.asset.json";
 import fieldsAsset from "../assets/kibumba-fields.asset.json";
 
 const heroSlides = [
-  { src: "/assets/ELIE-COUNTRY-17-04-2025-1-1024x771.jpg", alt: "Goma and the surrounding hills" },
-  { src: "/assets/ELIE-COUNTRY-17-04-2025-16-1024x771.jpg", alt: "A street in Goma" },
-  { src: "/assets/ELIE-PROJECT_05-17-04-2025-2-scaled.jpg", alt: "Elikia Afrika team members in Goma" },
+  { src: assetUrl("/assets/ELIE-COUNTRY-17-04-2025-1-1024x771.jpg"), alt: "Goma and the surrounding hills" },
+  { src: assetUrl("/assets/ELIE-COUNTRY-17-04-2025-16-1024x771.jpg"), alt: "A street in Goma" },
+  { src: assetUrl("/assets/ELIE-PROJECT_05-17-04-2025-2-scaled.jpg"), alt: "Elikia Afrika team members in Goma" },
 ] as const;
 
 /*
