@@ -12,6 +12,13 @@ export default defineConfig({
 		host: "::",
 		port: 8080,
 		strictPort: true,
+		proxy: {
+			"/wp-json": {
+				target: "https://elikiafrika.org",
+				changeOrigin: true,
+				secure: false,
+			},
+		},
 	},
 	preview: { host: "::", port: 8080 },
 });

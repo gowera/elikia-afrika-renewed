@@ -12,7 +12,7 @@ import { NewslettersPage } from "./routes/newsletters";
 import { VolunteerPage } from "./routes/volunteer";
 import { WhatWeDoPage } from "./routes/what-we-do";
 import { WhoWeArePage } from "./routes/who-we-are";
-import { getBlogPost, listBlogPosts, listNewsletterPdfs, listNewsletterPosts } from "./lib/blog";
+import { getBlogPost, listBlogPosts, listNewsletterPdfs } from "./lib/blog";
 
 const queryClient = new QueryClient();
 
@@ -47,15 +47,12 @@ function BlogArticleRoute() {
 }
 
 function NewslettersRoute() {
-  const { data } = useQuery({
-    queryKey: ["newsletters"],
-    queryFn: async () => {
-      const [posts, pdfs] = await Promise.all([listNewsletterPosts(), listNewsletterPdfs()]);
-      return { posts, pdfs };
-    },
+  const { data: pdfs = [], isLoading } = useQuery({
+    queryKey: ["newsletters", "pdfs"],
+    queryFn: listNewsletterPdfs,
   });
 
-  return <NewslettersPage posts={data?.posts ?? []} pdfs={data?.pdfs ?? []} />;
+  return <NewslettersPage pdfs={pdfs} isLoading={isLoading} />;
 }
 
 function AppRoutes() {

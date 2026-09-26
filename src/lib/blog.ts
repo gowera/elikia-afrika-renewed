@@ -1,7 +1,13 @@
 import { z } from "zod";
 
-const API = import.meta.env["VITE_WORDPRESS_API"] || "/wp-api";
+const API = (import.meta.env["VITE_WORDPRESS_API"] || "/wp-json/wp/v2").replace(/\/+$/, "");
 const REQUEST_TIMEOUT_MS = 10_000;
+
+function restUrl(resource: string, params: Record<string, string> = {}) {
+  const url = new URL(`${API}/${resource}`, window.location.origin);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
+  return url.toString();
+}
 
 export type BlogPost = {
   id: number;
@@ -37,8 +43,6 @@ const wpPostSchema = z.object({
 });
 
 const wpPostsSchema = z.array(wpPostSchema);
-const wpCategorySchema = z.object({ id: z.number(), slug: z.string() });
-const wpCategoriesSchema = z.array(wpCategorySchema);
 const wpMediaSchema = z.array(z.object({
   id: z.number(),
   date: z.string(),
@@ -96,21 +100,7 @@ function toPost(post: WpPost): BlogPost {
 
 export async function listBlogPosts(): Promise<BlogPost[]> {
   try {
-    return (await fetchPosts(`${API}/posts?per_page=20&_embed=1`)).map(toPost);
-  } catch {
-    return [];
-  }
-}
-
-export async function listNewsletterPosts(): Promise<BlogPost[]> {
-  try {
-    const categoriesResponse = await fetch(`${API}/categories?slug=newsletters`, { headers: { accept: "application/json" } });
-    if (!categoriesResponse.ok) return [];
-    const categoriesPayload: unknown = await categoriesResponse.json();
-    const categories = wpCategoriesSchema.safeParse(categoriesPayload);
-    const categoryId = categories.success ? categories.data[0]?.id : undefined;
-    if (!categoryId) return [];
-    return (await fetchPosts(`${API}/posts?categories=${categoryId}&per_page=50&_embed=1`)).map(toPost);
+    return (await fetchPosts(restUrl("posts", { per_page: "20", _embed: "1" }))).map(toPost);
   } catch {
     return [];
   }
@@ -118,12 +108,19 @@ export async function listNewsletterPosts(): Promise<BlogPost[]> {
 
 export async function listNewsletterPdfs(): Promise<NewsletterPdf[]> {
   const pdfs: NewsletterPdf[] = [];
+  const seenTitles = new Set<string>();
   let page = 1;
   let totalPages = 1;
 
   try {
     while (page <= totalPages) {
-      const response = await fetch(`${API}/media?media_type=application&per_page=100&page=${page}&orderby=date&order=desc`, {
+      const response = await fetch(restUrl("media", {
+        mime_type: "application/pdf",
+        per_page: "100",
+        page: String(page),
+        orderby: "date",
+        order: "desc",
+      }), {
         headers: { accept: "application/json" },
       });
       if (!response.ok) break;
@@ -133,12 +130,14 @@ export async function listNewsletterPdfs(): Promise<NewsletterPdf[]> {
       if (!media.success) break;
 
       totalPages = Number(response.headers.get("X-WP-TotalPages")) || totalPages;
-      pdfs.push(...media.data.filter((item) => item.mime_type === "application/pdf").map((item) => ({
-        id: item.id,
-        title: stripTags(item.title.rendered).replace(/[_-]+/g, " "),
-        date: item.date,
-        url: item.source_url,
-      })));
+      for (const item of media.data) {
+        if (item.mime_type !== "application/pdf") continue;
+        const title = stripTags(item.title.rendered).replace(/[_-]+/g, " ").trim();
+        const normalizedTitle = title.normalize("NFKC").toLocaleLowerCase();
+        if (seenTitles.has(normalizedTitle)) continue;
+        seenTitles.add(normalizedTitle);
+        pdfs.push({ id: item.id, title, date: item.date, url: item.source_url });
+      }
       page += 1;
     }
   } catch {
@@ -150,7 +149,7 @@ export async function listNewsletterPdfs(): Promise<NewsletterPdf[]> {
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   try {
-    const posts = await fetchPosts(`${API}/posts?slug=${encodeURIComponent(slug.slice(0, 200))}&_embed=1`);
+    const posts = await fetchPosts(restUrl("posts", { slug: slug.slice(0, 200), _embed: "1" }));
     return posts[0] ? toPost(posts[0]) : null;
   } catch {
     return null;
