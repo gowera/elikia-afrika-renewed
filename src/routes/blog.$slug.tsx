@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { Facebook, Linkedin, Link2, Share2, X } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import type { BlogPost } from "../lib/blog";

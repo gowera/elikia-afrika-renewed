@@ -1,4 +1,4 @@
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { ArrowRight, HandHeart, HeartHandshake, Megaphone, Users } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/idp-classroom.asset.json";

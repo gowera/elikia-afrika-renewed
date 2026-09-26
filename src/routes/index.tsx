@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { assetUrl } from "../lib/asset-url";
 import { ArrowRight } from "lucide-react";
 import { SiteShell } from "../components/site-shell";

@@ -1,14 +1,17 @@
-import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import path from "node:path";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
-  base: process.env.VITE_BASE_PATH || "/app/elikia-afrika-renewed/",
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
-  },
+	plugins: [react(), tailwindcss()],
+	resolve: {
+		alias: { "@": path.resolve(import.meta.dirname, "./src") },
+	},
+	server: {
+		host: "::",
+		port: 8080,
+		strictPort: true,
+	},
+	preview: { host: "::", port: 8080 },
 });

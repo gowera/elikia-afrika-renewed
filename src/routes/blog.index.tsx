@@ -1,4 +1,4 @@
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { SiteShell } from "../components/site-shell";
 import type { BlogPost } from "../lib/blog";
 import heroAsset from "../assets/elikia-volunteers.jpg.asset.json";

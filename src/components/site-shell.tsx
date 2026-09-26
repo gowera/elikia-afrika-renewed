@@ -1,7 +1,7 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Menu, Phone, Youtube } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { subscribeToNewsletter } from "../lib/newsletter";
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { assetUrl } from "../lib/asset-url";
 import { LanguageSwitcher } from "./language-switcher";
 

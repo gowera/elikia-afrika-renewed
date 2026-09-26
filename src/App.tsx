@@ -1,4 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes, useLocation, useParams } from "react-router-dom";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { BlogIndexPage } from "./routes/blog.index";
 import { ArticlePage, ArticleNotFound } from "./routes/blog.$slug";
 import { ContactPage } from "./routes/contact";
@@ -8,62 +12,93 @@ import { NewslettersPage } from "./routes/newsletters";
 import { VolunteerPage } from "./routes/volunteer";
 import { WhatWeDoPage } from "./routes/what-we-do";
 import { WhoWeArePage } from "./routes/who-we-are";
-import { getBlogPost, listBlogPosts, listNewsletterPdfs, listNewsletterPosts, type BlogPost, type NewsletterPdf } from "./lib/blog";
+import { getBlogPost, listBlogPosts, listNewsletterPdfs, listNewsletterPosts } from "./lib/blog";
 
-function currentPath() {
-  const hashPath = window.location.hash.slice(1);
-  const baseUrl = import.meta.env.BASE_URL;
-  const basePath = baseUrl.startsWith("/") ? baseUrl.replace(/\/+$/, "") : "";
-  const pathname = window.location.pathname;
-  const appPath = basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
-    ? pathname.slice(basePath.length) || "/"
-    : pathname;
-  const path = hashPath || appPath;
-  return path.replace(/\/+$/, "") || "/";
+const queryClient = new QueryClient();
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [pathname]);
+
+  return null;
+}
+
+function BlogIndexRoute() {
+  const { data: posts = [] } = useQuery({
+    queryKey: ["blog", "posts"],
+    queryFn: listBlogPosts,
+  });
+
+  return <BlogIndexPage posts={posts} />;
+}
+
+function BlogArticleRoute() {
+  const { slug = "" } = useParams();
+  const { data: post } = useQuery({
+    queryKey: ["blog", "post", slug],
+    queryFn: () => getBlogPost(slug),
+    enabled: Boolean(slug),
+  });
+
+  return post ? <ArticlePage post={post} /> : <ArticleNotFound />;
+}
+
+function NewslettersRoute() {
+  const { data } = useQuery({
+    queryKey: ["newsletters"],
+    queryFn: async () => {
+      const [posts, pdfs] = await Promise.all([listNewsletterPosts(), listNewsletterPdfs()]);
+      return { posts, pdfs };
+    },
+  });
+
+  return <NewslettersPage posts={data?.posts ?? []} pdfs={data?.pdfs ?? []} />;
+}
+
+function AppRoutes() {
+  const { pathname } = useLocation();
+  const titles: Record<string, string> = {
+    "/": "Elikia Afrika | Peace and Dignity in Eastern DRC",
+    "/blog": "Blog | Elikia Afrika",
+    "/newsletters": "Newsletters | Elikia Afrika",
+    "/volunteer": "Volunteer | Elikia Afrika",
+  };
+
+  useEffect(() => {
+    document.title = titles[pathname] ?? "Elikia Afrika";
+  }, [pathname]);
+
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/who-we-are" element={<WhoWeArePage />} />
+        <Route path="/what-we-do" element={<WhatWeDoPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/get-involved" element={<GetInvolvedPage />} />
+        <Route path="/volunteer" element={<VolunteerPage />} />
+        <Route path="/newsletters" element={<NewslettersRoute />} />
+        <Route path="/blog" element={<BlogIndexRoute />} />
+        <Route path="/blog/:slug" element={<BlogArticleRoute />} />
+        <Route path="*" element={<ArticleNotFound />} />
+      </Routes>
+    </>
+  );
 }
 
 export default function App() {
-  const [path, setPath] = useState(currentPath);
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [article, setArticle] = useState<BlogPost | null>(null);
-  const [newsletterPosts, setNewsletterPosts] = useState<BlogPost[]>([]);
-  const [newsletterPdfs, setNewsletterPdfs] = useState<NewsletterPdf[]>([]);
-
-  useEffect(() => {
-    const handleNavigation = () => setPath(currentPath());
-    window.addEventListener("hashchange", handleNavigation);
-    window.addEventListener("popstate", handleNavigation);
-    return () => {
-      window.removeEventListener("hashchange", handleNavigation);
-      window.removeEventListener("popstate", handleNavigation);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (path === "/blog") void listBlogPosts().then(setPosts);
-    if (path === "/newsletters") {
-      void listNewsletterPosts().then(setNewsletterPosts);
-      void listNewsletterPdfs().then(setNewsletterPdfs);
-    }
-    if (path.startsWith("/blog/") && path !== "/blog") {
-      void getBlogPost(decodeURIComponent(path.slice("/blog/".length))).then(setArticle);
-    } else {
-      setArticle(null);
-    }
-  }, [path]);
-
-  useEffect(() => {
-    document.title = path === "/" ? "Elikia Afrika | Peace and Dignity in Eastern DRC" : path === "/newsletters" ? "Newsletters | Elikia Afrika" : path === "/volunteer" ? "Volunteer | Elikia Afrika" : "Elikia Afrika";
-  }, [path]);
-
-  if (path === "/") return <HomePage />;
-  if (path === "/who-we-are") return <WhoWeArePage />;
-  if (path === "/what-we-do") return <WhatWeDoPage />;
-  if (path === "/contact") return <ContactPage />;
-  if (path === "/get-involved") return <GetInvolvedPage />;
-  if (path === "/volunteer") return <VolunteerPage />;
-  if (path === "/newsletters") return <NewslettersPage posts={newsletterPosts} pdfs={newsletterPdfs} />;
-  if (path === "/blog") return <BlogIndexPage posts={posts} />;
-  if (path.startsWith("/blog/")) return article ? <ArticlePage post={article} /> : <ArticleNotFound />;
-  return <ArticleNotFound />;
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
 }

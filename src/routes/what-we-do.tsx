@@ -1,4 +1,4 @@
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { ArrowRight, BriefcaseBusiness, Earth, Landmark, MessageCircle, Mic2, ShieldCheck } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/kibumba-fields.asset.json";

@@ -1,4 +1,4 @@
-import { Link } from "../lib/router";
+import { Link } from "react-router-dom";
 import { SiteShell } from "../components/site-shell";
 import { BookOpen, Download } from "lucide-react";
 import type { BlogPost, NewsletterPdf } from "../lib/blog";
