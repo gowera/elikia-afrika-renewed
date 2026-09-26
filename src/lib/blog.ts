@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-const API = import.meta.env.VITE_WORDPRESS_API || "/wp-api";
+const API = import.meta.env["VITE_WORDPRESS_API"] || "/wp-api";
 const REQUEST_TIMEOUT_MS = 10_000;
 
 export type BlogPost = {
