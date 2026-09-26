@@ -12,7 +12,13 @@ import { getBlogPost, listBlogPosts, listNewsletterPdfs, listNewsletterPosts, ty
 
 function currentPath() {
   const hashPath = window.location.hash.slice(1);
-  const path = hashPath || window.location.pathname;
+  const baseUrl = import.meta.env.BASE_URL;
+  const basePath = baseUrl.startsWith("/") ? baseUrl.replace(/\/+$/, "") : "";
+  const pathname = window.location.pathname;
+  const appPath = basePath && (pathname === basePath || pathname.startsWith(`${basePath}/`))
+    ? pathname.slice(basePath.length) || "/"
+    : pathname;
+  const path = hashPath || appPath;
   return path.replace(/\/+$/, "") || "/";
 }
 
