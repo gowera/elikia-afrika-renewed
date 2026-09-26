@@ -1,10 +1,11 @@
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Menu, Phone, Youtube } from "lucide-react";
 import { useState, type FormEvent, type ReactNode } from "react";
-import logoAsset from "../assets/elikia-afrika-logo.png.asset.json";
 import { subscribeToNewsletter } from "../lib/newsletter";
 import { Link } from "../lib/router";
 import { assetUrl } from "../lib/asset-url";
 import { LanguageSwitcher } from "./language-switcher";
+
+const logoUrl = assetUrl("/assets/cropped-Elia_logo_Elikia_Afrika_2025-1-1-scaled-1-100x100.png");
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -37,7 +38,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <header className="fixed inset-x-0 top-0 z-50 border-b border-cream/15 bg-night/90 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Elikia Afrika home">
-            <img src={assetUrl(logoAsset.url)} alt="Elikia Afrika" width={52} height={52} className="size-12 shrink-0 rounded-md object-cover" />
+            <img src={logoUrl} alt="Elikia Afrika" width={52} height={52} className="size-12 shrink-0 rounded-md object-cover" />
             <div className="min-w-0 leading-none">
               <span className="block truncate font-display text-lg font-semibold text-cream">Elikia Afrika</span>
             </div>
@@ -68,7 +69,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <img src={assetUrl(logoAsset.url)} alt="Elikia Afrika" width={64} height={64} className="size-16 rounded-md object-cover" />
+              <img src={logoUrl} alt="Elikia Afrika" width={64} height={64} className="size-16 rounded-md object-cover" />
               <p className="mt-5 max-w-md text-sm leading-relaxed">A grassroots initiative rooted in Goma, working for protection, ethical leadership, social cohesion and dignity in eastern DR Congo.</p>
               <div className="mt-6 flex items-center gap-3" aria-label="Social media links">
                 {socialLinks.map((social) => {
