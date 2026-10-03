@@ -98,7 +98,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <address className="not-italic md:col-span-4">
               <p className="eyebrow text-cyan">Get in touch</p>
               <div className="mt-4 grid gap-3 text-sm">
-                <span className="flex gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-cyan" />15 Avenue Alindi, Himbi, Goma, DRC</span>
+                <span className="flex gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-cyan" />Blvd Sake, 363 Avenue, De Goma,Q.Himbi-Goma-DRC ( Réf. Marché Alanine, Station service Mugabo , Building MB 1er Niveau)</span>
                 <a href="mailto:info@elikiafrika.org" className="flex gap-2 hover:text-cyan"><Mail size={17} className="shrink-0 text-cyan" />info@elikiafrika.org</a>
                 <a href="tel:+243993755270" className="flex gap-2 hover:text-cyan"><Phone size={17} className="shrink-0 text-cyan" />+243 993 755 270</a>
               </div>
