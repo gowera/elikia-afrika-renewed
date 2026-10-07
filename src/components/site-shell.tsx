@@ -10,6 +10,7 @@ const logoUrl = assetUrl("/assets/cropped-Elia_logo_Elikia_Afrika_2025-1-1-scale
 const navItems = [
   { label: "Home", to: "/" },
   { label: "Who we are", to: "/who-we-are" },
+  { label: "Our founder", to: "/about-the-founder" },
   { label: "What we do", to: "/what-we-do" },
   { label: "Blog", to: "/blog" },
   { label: "Newsletters", to: "/newsletters" },

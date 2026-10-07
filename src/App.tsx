@@ -11,6 +11,7 @@ import { HomePage } from "./routes/index";
 import { NewslettersPage } from "./routes/newsletters";
 import { VolunteerPage } from "./routes/volunteer";
 import { WhatWeDoPage } from "./routes/what-we-do";
+import { AboutTheFounderPage } from "./routes/about-the-founder";
 import { WhoWeArePage } from "./routes/who-we-are";
 import { getBlogPost, listBlogPosts, listNewsletterPdfs } from "./lib/blog";
 
@@ -59,6 +60,7 @@ function AppRoutes() {
   const { pathname } = useLocation();
   const titles: Record<string, string> = {
     "/": "Elikia Afrika | Peace and Dignity in Eastern DRC",
+    "/about-the-founder": "About the Founder | Elikia Afrika",
     "/blog": "Blog | Elikia Afrika",
     "/newsletters": "Newsletters | Elikia Afrika",
     "/volunteer": "Volunteer | Elikia Afrika",
@@ -74,6 +76,7 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/who-we-are" element={<WhoWeArePage />} />
+        <Route path="/about-the-founder" element={<AboutTheFounderPage />} />
         <Route path="/what-we-do" element={<WhatWeDoPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/get-involved" element={<GetInvolvedPage />} />

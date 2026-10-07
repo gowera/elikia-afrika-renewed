@@ -10,5 +10,6 @@
 - [x] Signature Oredy TECHNOLOGIES dans le pied de page
 - [x] Boutons de partage sur la page d’article
 - [x] Hero responsive
+- [x] Page About the founder (photo et récit d’Elie Mastaki)
 - [x] Mode monopage (SPA) + génération de dist/client/index.html
 - [ ] Remplacement complet du routeur TanStack par un routeur React tiers — non réalisable sur Lovable (l’aperçu et la publication en dépendent)
