@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { subscribeToNewsletter } from "../lib/newsletter";
 import { Link } from "react-router-dom";
 import { assetUrl } from "../lib/asset-url";
+import { ORG_ADDRESS_LINES } from "../lib/organization";
 import { LanguageSwitcher } from "./language-switcher";
 
 const logoUrl = assetUrl("/assets/cropped-Elia_logo_Elikia_Afrika_2025-1-1-scaled-1-100x100.png");
@@ -99,7 +100,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <address className="not-italic md:col-span-4">
               <p className="eyebrow text-cyan">Get in touch</p>
               <div className="mt-4 grid gap-3 text-sm">
-                <span className="flex gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-cyan" />Blvd Sake, 363 Avenue, De Goma,Q.Himbi-Goma-DRC ( Réf. Marché Alanine, Station service Mugabo , Building MB 1er Niveau)</span>
+                <span className="flex gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-cyan" /><span>{ORG_ADDRESS_LINES.map((line) => <span key={line} className="block">{line}</span>)}</span></span>
                 <a href="mailto:info@elikiafrika.org" className="flex gap-2 hover:text-cyan"><Mail size={17} className="shrink-0 text-cyan" />info@elikiafrika.org</a>
                 <a href="tel:+243993755270" className="flex gap-2 hover:text-cyan"><Phone size={17} className="shrink-0 text-cyan" />+243 993 755 270</a>
               </div>
