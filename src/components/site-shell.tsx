@@ -15,6 +15,7 @@ const navItems = [
   { label: "What we do", to: "/what-we-do" },
   { label: "Blog", to: "/blog" },
   { label: "Newsletters", to: "/newsletters" },
+  { label: "Gallery", to: "/gallery" },
   { label: "Contact", to: "/contact" },
 ] as const;
 

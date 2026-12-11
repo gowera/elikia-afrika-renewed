@@ -1,3 +1,4 @@
+import { assetUrl } from "../lib/asset-url";
 import { Link } from "react-router-dom";
 import { SiteShell } from "../components/site-shell";
 import founderAsset from "../assets/elie-mastaki.jpg.asset.json";
@@ -30,7 +31,7 @@ export function AboutTheFounderPage() {
         <p className="mt-8 border-l-2 border-cyan/50 pl-5 font-display text-xl font-semibold text-cyan sm:text-2xl">“You may not be able to choose where your story begins. But you can choose what you build from it.”</p>
       </div>
       <figure className="lg:col-span-5">
-        <img src={founderAsset.url} alt="Elie Mastaki, founder of Elikia Afrika, standing outdoors among tropical foliage" width={900} height={1600} className="mx-auto aspect-[3/4] w-full max-w-sm rounded-lg border border-cyan/25 object-cover object-center shadow-2xl" />
+        <img src={assetUrl(founderAsset.url)} alt="Elie Mastaki, founder of Elikia Afrika, standing outdoors among tropical foliage" width={900} height={1600} className="mx-auto aspect-[3/4] w-full max-w-sm rounded-lg border border-cyan/25 object-cover object-center shadow-2xl" />
         <figcaption className="mt-4 text-center text-sm text-cream/50">Elie Mastaki — founder of Elikia Afrika</figcaption>
       </figure>
     </div></section>

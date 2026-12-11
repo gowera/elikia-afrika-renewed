@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { assetUrl } from "../lib/asset-url";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, HandHeart, HeartHandshake, Megaphone, Users } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
 import heroAsset from "../assets/idp-classroom.asset.json";
@@ -18,8 +20,26 @@ import supportAsset from "../assets/elikia-women.jpg.asset.json";
 const ways = [
   { icon: Users, title: "Volunteer with us", text: "Join our teams in Goma or support remotely with training, mentorship, translation, design or research skills.", action: "Apply to volunteer", to: "/volunteer" },
   { icon: HeartHandshake, title: "Partner with us", text: "Schools, associations, companies and institutions can co-create programmes on leadership, peace and the environment.", action: "Contact the team", to: "/contact" },
-  { icon: HandHeart, title: "Give", text: "Your gift funds school kits, psychosocial support, dialogue sessions and training for young leaders and women.", action: "Donate", to: "/contact" },
+  { icon: HandHeart, title: "Give", text: "Your gift funds school kits, psychosocial support, dialogue sessions and training for young leaders and women.", action: "Donate", to: "/get-involved#donate" },
   { icon: Megaphone, title: "Amplify our voice", text: "Share our stories, invite us to speak and help the realities of eastern DRC reach decision-makers.", action: "Contact the team", to: "/contact" },
+];
+
+const bankBlocks = [
+  { title: "Beneficiary account", rows: [
+    ["Account name", "BARUME MASTAKI ELIE"],
+    ["Account number", "4021101471414"],
+    ["Currency", "USD"],
+  ] },
+  { title: "Beneficiary's bank", rows: [
+    ["Bank name", "EQUITY BANK RWANDA PLC"],
+    ["SWIFT code", "EQBLRWRW"],
+    ["Address", "KN4 Ave, Grand Pension Plaza, P.O. Box 494, Kigali, Rwanda"],
+  ] },
+  { title: "Intermediary bank", rows: [
+    ["Bank name", "CITI BANK"],
+    ["SWIFT code", "CITIUS33"],
+    ["Address", "New York, USA"],
+  ] },
 ];
 
 const steps = [
@@ -29,9 +49,13 @@ const steps = [
 ];
 
 export function GetInvolvedPage() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
+  }, [hash]);
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[62svh] overflow-hidden">
-      <img src={heroAsset.url} alt="Children in a classroom at a displacement site near Goma" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={assetUrl(heroAsset.url)} alt="Children in a classroom at a displacement site near Goma" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-night/65" />
       <div className="relative mx-auto flex min-h-[62svh] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-8 md:pb-20">
         <p className="eyebrow text-cyan">Get involved</p>
@@ -69,8 +93,19 @@ export function GetInvolvedPage() {
       </div>
     </div></section>
 
+    <section id="donate" className="scroll-mt-24 bg-cream"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
+      <p className="eyebrow text-bordeaux">Donate by bank transfer</p>
+      <h2 className="mt-4 max-w-[18ch] font-display text-4xl font-extrabold leading-tight text-night md:text-5xl">Support our work directly.</h2>
+      <p className="mt-4 max-w-2xl text-night/70">International transfers in USD can be sent to the account below. Please email info@elikiafrika.org after your transfer so we can thank you and send a receipt.</p>
+      <div className="mt-10 grid gap-6 md:grid-cols-2">
+        {bankBlocks.map((block) => <div key={block.title} className="rounded-lg border border-night/10 bg-night/[0.03] p-6 shadow-sm md:p-8">
+          <h3 className="font-display text-xl font-bold text-night">{block.title}</h3>
+          <dl className="mt-5 grid gap-4">{block.rows.map(([label, value]) => <div key={label}><dt className="text-xs font-semibold uppercase tracking-[0.14em] text-bordeaux">{label}</dt><dd className="mt-1 break-words font-medium text-night select-all">{value}</dd></div>)}</dl>
+        </div>)}
+      </div>
+    </div></section>
     <section className="bg-bordeaux text-cream"><div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-12">
-      <img src={supportAsset.url} alt="Women supported by Elikia Afrika in North Kivu" loading="lazy" width={1024} height={768} className="h-full min-h-80 w-full rounded-lg object-cover lg:col-span-6" />
+      <img src={assetUrl(supportAsset.url)} alt="Women supported by Elikia Afrika in North Kivu" loading="lazy" width={1024} height={768} className="h-full min-h-80 w-full rounded-lg object-cover lg:col-span-6" />
       <div className="lg:col-span-6 lg:pl-6">
         <p className="eyebrow text-cyan">Stand with us</p>
         <h2 className="mt-4 font-display text-4xl font-bold md:text-5xl">Write to us today.</h2>

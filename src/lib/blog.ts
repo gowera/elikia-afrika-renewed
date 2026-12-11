@@ -155,3 +155,39 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
     return null;
   }
 }
+
+export type GalleryImage = { id: number; src: string; full: string; alt: string };
+
+const wpImageSchema = z.array(z.object({
+  id: z.number(),
+  source_url: z.string(),
+  alt_text: z.string().optional(),
+  title: z.object({ rendered: z.string() }),
+  media_details: z.object({
+    sizes: z.record(z.object({ source_url: z.string() })).optional(),
+  }).partial().optional(),
+}));
+
+export async function listGalleryImages(): Promise<GalleryImage[]> {
+  const images: GalleryImage[] = [];
+  let page = 1;
+  let totalPages = 1;
+  try {
+    while (page <= totalPages && page <= 20) {
+      const response = await fetch(restUrl("media", { media_type: "image", per_page: "100", page: String(page), orderby: "date", order: "desc" }), { headers: { accept: "application/json" } });
+      if (!response.ok) break;
+      const parsed = wpImageSchema.safeParse(await response.json());
+      if (!parsed.success) break;
+      totalPages = Number(response.headers.get("X-WP-TotalPages")) || totalPages;
+      for (const item of parsed.data) {
+        const sizes = item.media_details?.sizes ?? {};
+        const thumb = sizes["medium_large"]?.source_url ?? sizes["large"]?.source_url ?? sizes["medium"]?.source_url ?? item.source_url;
+        images.push({ id: item.id, src: thumb, full: item.source_url, alt: item.alt_text || stripTags(item.title.rendered) });
+      }
+      page += 1;
+    }
+  } catch {
+    return images;
+  }
+  return images;
+}

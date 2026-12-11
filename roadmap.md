@@ -12,4 +12,7 @@
 - [x] Hero responsive
 - [x] Page About the founder (photo et récit d’Elie Mastaki)
 - [x] Mode monopage (SPA) + génération de dist/client/index.html
+- [x] Galerie (images WordPress)
+- [x] Coordonnées bancaires (Get involved)
+- [x] Photos cassées en production (chemins relatifs à la base)
 - [ ] Remplacement complet du routeur TanStack par un routeur React tiers — non réalisable sur Lovable (l’aperçu et la publication en dépendent)

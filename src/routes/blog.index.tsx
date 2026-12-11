@@ -1,3 +1,4 @@
+import { assetUrl } from "../lib/asset-url";
 import { Link } from "react-router-dom";
 import { SiteShell } from "../components/site-shell";
 import type { BlogPost } from "../lib/blog";
@@ -23,7 +24,7 @@ export function BlogIndexPage({ posts }: { posts: BlogPost[] }) {
 
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[52svh] overflow-hidden">
-      <img src={heroAsset.url} alt="Elikia Afrika volunteers gathered in Goma" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={assetUrl(heroAsset.url)} alt="Elikia Afrika volunteers gathered in Goma" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-night/65" />
       <div className="relative mx-auto flex min-h-[52svh] max-w-7xl flex-col justify-end px-5 pb-16 sm:px-8 md:pb-20">
         <p className="eyebrow text-cyan">Blog</p>
