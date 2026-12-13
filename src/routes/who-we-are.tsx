@@ -1,4 +1,3 @@
-import { assetUrl } from "../lib/asset-url";
 import { SiteShell } from "../components/site-shell";
 import { assetUrl } from "../lib/asset-url";
 import heroAsset from "../assets/goma-cart.asset.json";

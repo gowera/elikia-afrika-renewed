@@ -1,4 +1,3 @@
-import { assetUrl } from "../lib/asset-url";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { z } from "zod";
