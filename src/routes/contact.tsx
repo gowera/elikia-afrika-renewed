@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { z } from "zod";
 import { ActionButton } from "../components/action-button";
 import { SiteShell } from "../components/site-shell";
+import { assetUrl } from "../lib/asset-url";
 import { sendContactMessage } from "../lib/contact";
 import { ORG_ADDRESS_LINES } from "../lib/organization";
 import heroAsset from "../assets/health-centre.asset.json";

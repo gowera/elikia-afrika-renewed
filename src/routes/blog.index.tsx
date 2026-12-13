@@ -1,6 +1,7 @@
 import { assetUrl } from "../lib/asset-url";
 import { Link } from "react-router-dom";
 import { SiteShell } from "../components/site-shell";
+import { assetUrl } from "../lib/asset-url";
 import type { BlogPost } from "../lib/blog";
 import heroAsset from "../assets/elikia-volunteers.jpg.asset.json";
 
@@ -40,7 +41,7 @@ export function BlogIndexPage({ posts }: { posts: BlogPost[] }) {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <article key={post.id} className="flex flex-col overflow-hidden rounded-lg border border-night/10 bg-background">
-              {post.image && <img src={post.image} alt={post.imageAlt} loading="lazy" className="aspect-[16/10] w-full object-cover" />}
+              {post.image && <img src={assetUrl(post.image)} alt={post.imageAlt} loading="lazy" className="aspect-[16/10] w-full object-cover" />}
               <div className="flex flex-1 flex-col p-6">
                 <time dateTime={post.date} className="eyebrow text-bordeaux">{formatDate(post.date)}</time>
                 <h2 className="mt-3 font-display text-2xl font-semibold leading-snug">{post.title}</h2>

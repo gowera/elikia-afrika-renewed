@@ -2,6 +2,7 @@ import { assetUrl } from "../lib/asset-url";
 import { Link } from "react-router-dom";
 import { ArrowRight, BriefcaseBusiness, Earth, Landmark, MessageCircle, Mic2, ShieldCheck } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
+import { assetUrl } from "../lib/asset-url";
 import heroAsset from "../assets/kibumba-fields.asset.json";
 import villageAsset from "../assets/nyiragongo-village.asset.json";
 import familiesAsset from "../assets/displaced-families.asset.json";

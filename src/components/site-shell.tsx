@@ -39,10 +39,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-cream text-night">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-cream/15 bg-night/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Elikia Afrika home">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-1 px-3 sm:gap-4 sm:px-8">
+          <Link to="/" className="flex min-w-0 items-center gap-0 sm:gap-3" aria-label="Elikia Afrika home">
             <img src={logoUrl} alt="Elikia Afrika" width={52} height={52} className="size-12 shrink-0 rounded-md object-cover" />
-            <div className="min-w-0 leading-none">
+            <div className="hidden min-w-0 leading-none sm:block">
               <span className="block truncate font-display text-lg font-semibold text-cream">Elikia Afrika</span>
             </div>
           </Link>
@@ -53,9 +53,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <LanguageSwitcher />
-            <Link to="/get-involved" className="hidden rounded-full bg-cyan px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-cream sm:inline-flex">Get involved</Link>
+            <Link to="/get-involved#donate" className="inline-flex rounded-full bg-cyan px-2 py-2.5 text-xs font-semibold text-night transition-colors hover:bg-cream sm:px-4 sm:text-sm">Donate</Link>
+            <Link to="/get-involved" className="inline-flex rounded-full bg-cyan px-2 py-2.5 text-xs font-semibold text-night transition-colors hover:bg-cream sm:px-5 sm:text-sm">Get involved</Link>
             <details className="relative lg:hidden">
               <summary className="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-cream/20 text-cream" aria-label="Open navigation"><Menu size={19} /></summary>
               <nav className="absolute right-0 top-12 w-56 rounded-lg border border-cream/15 bg-night p-3 text-sm text-cream shadow-2xl">
@@ -97,6 +98,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <div className="md:col-span-3">
               <p className="eyebrow text-cyan">Explore</p>
               <div className="mt-4 grid gap-2 text-sm">{navItems.map((item) => <Link key={item.to} to={item.to} className="hover:text-cyan">{item.label}</Link>)}</div>
+              <Link to="/get-involved#donate" className="mt-5 inline-flex rounded-full bg-cyan px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-cream">Donate</Link>
             </div>
             <address className="not-italic md:col-span-4">
               <p className="eyebrow text-cyan">Get in touch</p>

@@ -1,5 +1,6 @@
 import { assetUrl } from "../lib/asset-url";
 import { SiteShell } from "../components/site-shell";
+import { assetUrl } from "../lib/asset-url";
 import heroAsset from "../assets/goma-cart.asset.json";
 import farmerAsset from "../assets/kibumba-farmer.asset.json";
 import homesAsset from "../assets/kibumba-homes.asset.json";

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Linkedin, Link2, Share2, X } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
+import { assetUrl } from "../lib/asset-url";
 import type { BlogPost } from "../lib/blog";
 import { sanitizeHtml } from "../lib/sanitize-html";
 
@@ -23,7 +24,7 @@ export function ArticlePage({ post }: { post: BlogPost }) {
       <time dateTime={post.date} className="mt-5 block text-sm text-cream/60">{date}</time>
     </div></section>
 
-    {post.image && <img src={post.image} alt={post.imageAlt} className="aspect-[21/9] w-full object-cover" />}
+    {post.image && <img src={assetUrl(post.image)} alt={post.imageAlt} className="aspect-[21/9] w-full object-cover" />}
 
     <section className="bg-cream"><div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-24">
       <div className="post-content space-y-5 text-lg leading-relaxed text-night/75" dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content) }} />

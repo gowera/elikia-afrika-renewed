@@ -1,8 +1,7 @@
-import { assetUrl } from "../lib/asset-url";
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, HandHeart, HeartHandshake, Megaphone, Users } from "lucide-react";
 import { SiteShell } from "../components/site-shell";
+import { assetUrl } from "../lib/asset-url";
 import heroAsset from "../assets/idp-classroom.asset.json";
 import supportAsset from "../assets/elikia-women.jpg.asset.json";
 
@@ -49,10 +48,6 @@ const steps = [
 ];
 
 export function GetInvolvedPage() {
-  const { hash } = useLocation();
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth" });
-  }, [hash]);
   return <SiteShell><main className="pt-20">
     <section className="relative isolate min-h-[62svh] overflow-hidden">
       <img src={assetUrl(heroAsset.url)} alt="Children in a classroom at a displacement site near Goma" width={1024} height={768} className="absolute inset-0 h-full w-full object-cover" />
